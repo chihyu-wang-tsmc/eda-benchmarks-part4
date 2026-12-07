@@ -1,0 +1,325 @@
+<html>
+<!ALL RIGHT RESERVED 2010 Cliff Sze>
+
+<head>
+<title>ISPD 2010 High Performance Clock Network Synthesis Contest</title>
+</head>
+
+<BODY bgcolor=#eeeeee text=#000055 topmargin=10 leftmargin=10 marginwidth=10 marginheight=10 LINK=#800000>
+
+<img border=0 src="ispd-contest3.png" border=0>
+<br>
+<font face="Arial">
+<FONT SIZE=+3><B>ISPD 2010 High Performance Clock Network Synthesis Contest</B></FONT>
+
+<BR>
+<HR>
+<BR>
+<a href="#head-news">[News and Announcements]</a>.
+<a href="#head-intr">[Introduction]</a>.
+<a href="#head-sche">[Schedule]</a>.
+<a href="#head-eval">[Evaluation and Ranking]</a>.
+<a href="#head-form">[Input/Output Format]</a>.
+<a href="#head-scri">[Evaluation Script]</a>.
+<a href="#head-join">[Join the Contest]</a>.
+<a href="#head-subm">[Submission Guideline]</a>.
+<a href="#head-term">[Terms and Conditions]</a>
+<hr>
+<!===========================================================================>
+<h1 id="head-news">News and Announcements</h1>
+
+<ul style="text-aligh: left;">
+    <li> Apr 15, 2009 (THU): Fixed an error in the result slides. CPU time of team 09 was wrong for the first two benchmarks.
+    <li> Mar 29, 2009 (MON): Contest results and simulation files can be download at
+    <a href="final_results.tar.gz">here</a>. It contains all benchmarks and the latest evaluation script.
+    </li>
+    <li> Mar 16, 2009 (TUE): Contest results have been released in contest today.
+    Slides (with detailed final results) can be downloaded at 
+    <a href="ISPD2010-cns-contest-v3.pdf">here</a>. All benchmarks and results
+    files will be posted in this page soon. Please check back.
+    </li>
+    <li> Dec  6, 2009 (SUN): Detailed rules are posted, which includes the
+    new evaluation script eval2010.pl. Please note that this is the first
+    draft and updates will be made to eval2010.pl if there is any error.
+    </li>
+    <li> Nov 30, 2009 (MON): Detailed rule will be posted by December
+    6,2009(SUN). Please check this website for any update.
+    </li>
+    <li> Nov 30, 2009 (MON): So far 14 teams have registered. Since it is just
+    after DAC submission and the thanksgiving long vacation, we would like to
+    postpone the registration deadline by a week. If you would like to
+    participate, please send an email by December 7, 2009.
+    </li>
+    <li> Oct 19, 2009 (MON): Webpage is created announcing the new CNS contest.
+    This page will be updated with more details in November 2009.
+    </li>
+</ul>
+
+<br>
+<hr>
+<!===========================================================================>
+<h1 id="head-intr"> Introduction </h1>
+
+Continuing the tradition of spirited competition, the <a
+href="http://www.ispd.cc">ISPD</a> 2010 Steering Committee is pleased to
+announce a clock distribution network synthesis contest. Like the prior
+placement, routing and clocking contests, a set of benchmarks will be released; teams
+are invited to derive algorithms for a practical clock distribution network
+construction problem, with the best results winning fame, recognition, and a
+grand prize.
+<br>
+<h2>Call for Participation</h2>
+For the contest announcement and call for participation, please see 
+<a href="ispd10-cns-contest.pdf">pdf</a> and
+<a href="ispd10-cns-contest.txt">txt</a>.
+<br>
+<hr>
+<!===========================================================================>
+<h1 id="head-sche"> Schedule </h1>
+ <ul>
+   <li>
+   Oct 19, 2009: Announcement of the Contest
+   </li>
+   <li>
+   Dec  7, 2009: Last day to confirm participation with Dr. Cliff Sze (csze@us.ibm.com).
+   </li>
+   <li>
+   Jan 10, 2010: Each team must submit an alpha-version executable and a
+   script to test running it on our platforms. This is very important to make
+   sure that our simulation results match yours.
+   </li>
+   <li>
+   Feb  1, 2010: Final day to submit the final-version binary for your clock
+   tools, and results. (Time: 23:59 CST, UTC-6). A one-page description of
+   your algorithm must be attached with your final submission.
+   </li>
+   <li>
+   Mar 16, 2010: ISPD2010 - results announcement and prizes giving
+   </li>
+ </ul>
+
+<br>
+<hr>
+<!===========================================================================>
+<h1 id="head-eval"> Tool Evaluation and Ranking </h1>
+ <ul>
+   <li>
+   We will use the open-sourced ngspice to simulate your clock distribution
+   network and calculate the clock latency.  Please download ngspice from <a
+   href=http://ngspice.sourceforge.net/>here</a> and compile it in your own
+   system. You have to download the source code (the download filename must be
+   ng-spice-rework-19.tar.gz or ng-spice-rework-20.tar.gz.)
+   </li>
+   <li>
+   After you un-tar the package, you can find the documentation at
+   "ng-spice-rework-19/doc/ngspice.pdf". You have to make sure how to use this
+   simulator because you may need to try your solution (or subsets of your
+   clock distribution network) without using the official script.
+   </li>
+   <li> The contest will base on 45nm technology. We will use the <a
+   href=http://www.eas.asu.edu/~ptm/modelcard/HP/45nm_HP.pm>PTM model card</a>
+   with minimal change to be used in the ngspice environment. For more
+   information about PTM, please visit their official website at <a
+   href=http://www.eas.asu.edu/~ptm/>here</a>.
+   </li>
+   <li>
+   We assume the clock source is at (0,0) which is the bottom left corner.
+   </li>
+   <li>
+   We assume an inverter will be placed exactly at clock source. The example
+   spice model of the inverter is <a href=clkinv1.spice>here</a> and it is
+   based on this <a href=starter_package/tuned_45nm_HP.pm>model card</a>. Using this two
+   files by the command "ngspice -b clkinv1.spice", you will get <a
+   href=clkinv1.out>this result</a>. The corresponding plot will look like <a
+   href="clkinv1_slew80.jpg">this</a>.
+   </li>
+   <li>
+   The clock source inverter will be "automatically" added by the translator
+   script. So, your tool can assume an inverted signal from the source (driven
+   by the inverter).  The inserted clock source inverter will be defined in
+   the input file.  The input slew to this clock source inverter is always
+   100ps.  </li>
+   <li>
+   We will provide a couple buffer/inverter types for constructing the clock
+   distribution network. The buffer/inverter type will be similar to <a
+   href=clkinv1.spice>this(the .subckt part)</a>.  Of course, you can connect
+   more than one inverter in parallel and the structure will give you a higher
+   drive strength.  A figure of parallel connected inverters can be found <a
+   href=inv_para.jpg>here.</a>
+   </li>
+   <li>
+   The clock distribution network does not have to be a tree. Once again,
+   buffers/inverter connected in parallel, or mesh/grid/cross-link structures
+   are allowed. Of course, you can connect two nodes with more than one wire
+   in parallel to reduce the resultant wire resistance. However, we enforce a
+   power-limit to all the solutions. Examples of inverters-in-parallel and
+   wires-in-parallel can be found in the sample output file
+   "ispd10cnsSample.out" inside the starter kit.
+   </li>
+   <li>
+   We assume the clock frequency is 2GHz with clock period of 500ps.  Slew
+   (10%-90%) limit is 100ps.
+   </li>
+   <li>
+   We will provide a translator to convert from the output file format to
+   spice input file. The interconnect will be formulated with Pi-model. Long
+   interconnect will be segmented in advance.
+   </li>
+   <li>
+   Two type of wires will be available: wide wire (0.1 Ohms/um, 0.2 fF/um),
+   narrow wire (0.3 Ohms/um, 0.16 fF/um). On-chip variation upon wires will be
+   formulated.
+   </li>
+   <li>
+   The clock signal arriving the clock sinks must be "non-inverted". In other
+   words, there must be even number of inverters along the path from the clock
+   source to each clock sink. This is including the compulsory single inverter
+   we add to the clock source.
+   </li>
+   <li>
+   There are placement blockages in the layout while there are NO wiring
+   blockages. In other words, no buffer/inverter can be placed on top of any
+   blockage we provided but routing can be done over it.
+   </li>
+   <li>
+   Buffer/inverter placement will be formulated as a "point", which is a
+   single x,y location. This represents the buffer input/output pins. As a
+   result, the input pin and output pin must have the same coordinates when
+   you route the input/output nets of the buffer/inverter. Since the
+   buffer/inverter placement model is a point, you only have to make sure such
+   point is not covered by any placement blockage provided.
+   </li>
+   <li>
+   We will account for process variation in this contest. Simplified Monte
+   Carlo simulation will be used to account for vdd and wire variations.
+   </li>
+   <li>
+   For each benchmark, a nominal voltage and its variation settings will be
+   provided in the input file.
+   </li>
+   <li>
+   Local clock skew (LCS) is the clock skew between any two sinks with
+   distance less than or equal a threshold (e.g. 600nm). Assume si and sj are
+   two clock sinks; arr() denotes the clock arrival time and distance() denotes
+   the Manhattan distance between two clock sinks.
+   In other words, worst_LCS = max ( abs( arr(si) - arr (sj) ) ), \forall
+   si,sj \in ALL_SINKS AND distance(si,sj) is less than or equal to the
+   threshold.
+   </li>
+   <li>
+   There will be a worst LCS limit listed in each benchmark. 
+   </li>
+   <li>
+   Although using I,V curve from SPICE simulation to estimate power would be
+   more accurate, it is easier and faster to use the CVVf equation to estimate
+   average power. As a result, we will use total interconnect and inverter
+   capacitance as a measurement of power. We will provide a total capacitance
+   limit in the input file of each benchmark.
+   </li>
+   <li>
+   For each inverter type, we will provide the input capacitance and output
+   parasitic capacitance for total capacitance calculation. All the
+   information will be provided in the input file.
+   </li>
+ </ul>
+<h2> Ranking </h2>
+ The clock distribution network solutions will be evaluated on the following 
+ metrics:
+ <ul>
+   <li> 
+   The final rank of a clock network synthesis tool will be determined by the sum of
+   individual ranks of circuits. The smallest rank number wins the contest. 
+   </li>
+   <li>
+   For each benchmark, the solution without slew violation, without local clock skew
+   violation, among all simulations, and with smallest power (in terms
+   of capacitance limit) will win.
+   </li>
+   <li>
+   If two solutions have the same power value, we will use worst local clock
+   skew as the tie-breaker.
+   </li>
+   <li>
+   If two solutions have the same total capacitance and the same worst local skew
+   value, we will use CPU-time as the second tie-breaker. CPU-time is the total
+   running time of your clock network synthesis tool in our dedicated Linux
+   machine.
+   </li>
+   <li> 
+   The runtime limit is set to <font color=red> 12 hours.</font> If a clock
+   network synthesis tool executable takes more than 12 hours to complete a
+   benchmark, it will be considered to be failed. CPU information of the Linux
+   machine can be found in this <a href="cpu.txt">file</a>.
+   </li>
+ </ul>
+<br>
+<hr>
+<!===========================================================================>
+<h1 id="head-form"> Input/Output Format </h1>
+We work hard to make sure the input/output format is as simple as possible.
+The detailed description of the input/output format can be found in this
+<a href="starter_package/explain_format.txt">text file</a>.
+<h2> Small sample input/output files </h2>
+ Here are a sample input file and a sample output file of a simple 7-sink
+ clock network synthesis problem, with illustrations.
+ <a href="starter_package/ispd10cnsSample.in"> [Input]</a>,
+ <a href="starter_package/ispd10cnsSample.out"> [Output]</a>,
+ <a href="starter_package/explain_format.txt"> [Explanation]</a>.
+<br>
+<hr>
+<!===========================================================================>
+<h1 id="head-scri"> Evaluation Script </h1>
+ <ul>
+    <li> 
+    The solution evaluation Perl script is available for reference. <a
+    href="./starter_package.zip">This is a starter kit zipped with Perl script,
+    notes and 1 example.</a> 
+    </li>
+ </ul>
+<br>
+<hr>
+<!===========================================================================>
+<h1 id="head-join"> Join the Contest </h1>
+ If you are interested in participating in the contest, or even if you 
+ have any question, please feel free to send an email to Dr. Cliff Sze (<a
+ href="mailto:csze@us.ibm.com?subject=ISPD2010-CNS">csze@us.ibm.com</a>).
+ To ensure prompt response, please start with "ISPD2010-CNS" in the subject of your email.
+<BR>
+
+<h2>CONTESTANTS</h2>
+   <li> Details will be announced in January 2010.
+<hr>
+<!===========================================================================>
+<h1 id="head-subm">Submission Guideline</h1>
+Final submission time is set to (Feb 1) 11:59pm CST(UTC-6), which corresponds to,
+for example,
+ <ul>
+    <li> 
+    9:59pm (Feb 1) in California, 
+    </li> 
+    <li> 
+    2:59pm (Feb 2) in Beijing, Taipei and Hong Kong, 
+    </li> 
+    <li> 
+    7:59am (Feb 2) in Hannover, Germany.
+    </li> 
+</ul> 
+<BR>
+You can send me an http-link such that I can download your binary (or source
+files), scripts, clock network synthesis result files and a one-page algorithm
+description from the link. Please zip or gtar all files.
+<hr>
+
+<!===========================================================================>
+<h1 id="head-term" >Terms and Conditions</h1>
+ <h2>Sponsors</h2>
+The contest is sponsored in part by ACM SIGDA and Intel Corporation<br>
+ <!a href="http://www.c-eda.org/"><!img src="pic/CEDAlogoColor.jpg" border="0" height="43" width="155"></a>
+
+</font>
+
+</body>
+
+</html>
+
+
